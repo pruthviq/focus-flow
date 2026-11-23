@@ -1,0 +1,38 @@
+@import "tailwindcss";
+/* @import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter"; */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* @media (prefers-reduced-motion: no-preference)  */
+@layer {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-property:
+        color, background-color, border-color, text-decoration-color, fill,
+        stroke, opacity, transform, box-shadow;
+      transition-duration: 200ms;
+      transition-timing-function: ease;
+    }
+  }
+}
+
+
+@theme {
+  --color-coral-100: oklch(0.9306 0.0199 26.44);
+  --color-coral: oklch(0.6822 0.1779 26.44);
+
+  --color-ocean-100: oklch(0.9306 0.0199 254.11);
+  --color-ocean: oklch(0.4452 0.1024 254.11);
+
+  --color-plum-100: oklch(0.9306 0.0199 321.28);
+  --color-plum: oklch(0.4199 0.0982 321.28);
+
+  --color-sunset-100: oklch(0.951 0.024 70.5);
+  --color-sunset: oklch(0.7584 0.1378 52.95);
+
+  --color-forest-100: oklch(0.9306 0.0199 119.67);
+  --color-forest: oklch(0.5481 0.0719 137.01);
+}

@@ -1,0 +1,26 @@
+Init
+npm create vite@latest
+
+React libs
+npm i react-router-dom
+npm i lucide-react
+npm i axios
+npm i motion-react
+
+Others
+npm i tailwindcss @tailwindcss/vite
+npm i -D prettier prettier-plugin-tailwindcss
+npm install -D @types/node
+npx shadcn@latest init
+npx shadcn@latest add input
+
+Backend libs
+npm init
+npm pkg set type="module"
+npm pkg set scripts.start="node server.js"
+npm pkg set scripts.dev="node --watch server.js"
+npm i express
+npm i dotenv
+npm i mongoose
+npm i cors
+npm i @upstash/ratelimit @upstash/redis
