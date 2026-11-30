@@ -1,5 +1,5 @@
 import express from "express";
-import dashboard from "./routes/dashboard.js";
+import dashboard from "./src/routes/dashboard.js";
 
 const app = express();
 const PORT = 3000;

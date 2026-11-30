@@ -1,7 +1,4 @@
 @import "tailwindcss";
-/* @import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter"; */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* @media (prefers-reduced-motion: no-preference)  */
@@ -19,7 +16,6 @@
   }
 }
 
-
 @theme {
   --color-coral-100: oklch(0.9306 0.0199 26.44);
   --color-coral: oklch(0.6822 0.1779 26.44);
@@ -35,4 +31,10 @@
 
   --color-forest-100: oklch(0.9306 0.0199 119.67);
   --color-forest: oklch(0.5481 0.0719 137.01);
+}
+
+@layer base {
+  button {
+    @apply cursor-pointer;
+  }
 }
