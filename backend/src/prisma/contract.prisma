@@ -1,11 +1,10 @@
 // use prisma-8
 
 model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  createdAt DateTime (as: temporal)           @default(now()) @onCreate(now())
+  id        Int @id @default(autoincrement())
+  email     String @unique
+  name String?
+  username  String? @unique
+  createdAt DateTime (as: temporal) @default(now()) @onCreate(now())
   updatedAt DateTime (as: temporal) @default(now()) @onUpdate(now())
 }
-
