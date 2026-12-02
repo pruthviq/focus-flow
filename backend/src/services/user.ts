@@ -5,7 +5,7 @@ const u = db.orm.public.User;
 export const findAllUsers = () => u.all();
 
 export const findUserByEmail = (email: string) =>
-  u.whereUnique({ email: "jondoe@gmail.com" });
+  u.whereUnique({ email }).first();
 
 export const findUserById = (id: number) => u.where({ id }).first();
 

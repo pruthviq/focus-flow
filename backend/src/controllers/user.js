@@ -1,3 +1,7 @@
+import supabase from "../config/supabase.js";
+import { z } from "zod";
+import { credentials } from "../schemas/auth.schema.js";
+
 import {
   findAllUsers,
   findUserById,
@@ -5,6 +9,34 @@ import {
   removeUserById,
   updateUserNameById,
 } from "../services/user.ts";
+
+//  Auth
+// export async function userAuth() {
+//   const email = "pruthvikgowda2004@gmail.com";
+//   const password = "123334";
+
+//   const signup = await supabase.auth.signUp({ email, password });
+//   console.log("signup:", signup.error ? signup.error.message : "ok");
+
+//   const login = await supabase.auth.signInWithPassword({ email, password });
+//   console.log("login:", login.error ? login.error.message : "ok");
+// }
+
+export const signup = async (req, res) => {
+  const parsed = credentials.safeParse(req.body);
+  try {
+    if (!parsed.success)
+      return res
+        .status(400)
+        .json({ error: z.flattenError(parsed.error).fieldErrors });
+    const { error } = await supabase.auth.signUp(parsed.data);
+    if (error) return res.status(400).json({ error: error.message });
+    res.status(201).json({ message: "Signed up!" });
+  } catch (err) {
+    res.status(500).json({ error: "Internal server Error!", err });
+  }
+};
+export const login = async () => {};
 
 // ref
 export const getAllUsers = async (_, res) => {
