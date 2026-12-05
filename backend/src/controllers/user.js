@@ -10,18 +10,6 @@ import {
   updateUserNameById,
 } from "../services/user.ts";
 
-//  Auth
-// export async function userAuth() {
-//   const email = "pruthvikgowda2004@gmail.com";
-//   const password = "123334";
-
-//   const signup = await supabase.auth.signUp({ email, password });
-//   console.log("signup:", signup.error ? signup.error.message : "ok");
-
-//   const login = await supabase.auth.signInWithPassword({ email, password });
-//   console.log("login:", login.error ? login.error.message : "ok");
-// }
-
 export const signup = async (req, res) => {
   const parsed = credentials.safeParse(req.body);
   try {
@@ -30,13 +18,42 @@ export const signup = async (req, res) => {
         .status(400)
         .json({ error: z.flattenError(parsed.error).fieldErrors });
     const { error } = await supabase.auth.signUp(parsed.data);
-    if (error) return res.status(400).json({ error: error.message });
+    if (error)
+      return res.status(error.status ?? 400).json({ error: error.message });
     res.status(201).json({ message: "Signed up!" });
   } catch (err) {
-    res.status(500).json({ error: "Internal server Error!", err });
+    res.status(500).json({ error: "Internal server Error!" });
   }
 };
-export const login = async () => {};
+
+export const login = async (req, res) => {
+  const parsed = credentials.safeParse(req.body);
+  try {
+    if (!parsed.success)
+      return res
+        .status(400)
+        .json({ error: z.flattenError(parsed.error).fieldErrors });
+    const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+    if (error)
+      return res
+        .status(
+          error.code === "invalid_credentials" ? 401 : error.status || 500,
+        )
+        .json({ error: error });
+    res
+      .cookie("access_token", data.session.access_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "development",
+        sameSite: "strict",
+        maxAge: data.session.expires_in * 1000,
+      })
+      .status(200)
+      .json({ message: "Login successful" });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Internal server Error!" });
+  }
+};
 
 // ref
 export const getAllUsers = async (_, res) => {
